@@ -123,24 +123,24 @@ export class VisualizationService {
     let current: Record<string, unknown> | null = head as Record<string, unknown>;
     let index = 0;
 
-    while (current && current.value !== undefined) {
+    while (current && current['value'] !== undefined) {
       nodes.push({
         id: `node-${index}`,
-        value: current.value,
+        value: current['value'],
         x: index * 100 + 50,
         y: 50,
-        state: 'default'
+        state: 'default' as const
       });
 
-      if (current.next) {
+      if (current['next']) {
         edges.push({
           from: `node-${index}`,
           to: `node-${index + 1}`,
-          state: 'default'
+          state: 'default' as const
         });
       }
 
-      current = current.next as Record<string, unknown> | null;
+      current = current['next'] as Record<string, unknown> | null;
       index++;
     }
 

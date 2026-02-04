@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { TestCase, TestResult } from '../models/test-result.model';
+import { TestResult } from '../models/test-result.model';
+import { TestCase } from '../models/algorithm.model';
 
 @Injectable({
   providedIn: 'root'
@@ -76,36 +77,36 @@ export class CodeRunnerService {
     const input = testCase.input as Record<string, unknown>;
 
     // Handle different test case formats
-    if (input.method) {
+    if (input['method']) {
       // Single method call
       const className = this.extractClassName(input);
-      const method = input.method as string;
+      const method = input['method'] as string;
       const args = this.getMethodArgs(input);
       
       return `
         const instance = new ${className}();
-        const arr = ${JSON.stringify(input.arr || [])};
+        const arr = ${JSON.stringify(input['arr'] || [])};
         return instance.${method}(${args.map(a => JSON.stringify(a)).join(', ')});
       `;
-    } else if (input.operations) {
+    } else if (input['operations']) {
       // Multiple operations
-      const operations = input.operations as unknown[];
+      const operations = input['operations'] as unknown[];
       return this.generateOperationsExecution(operations);
-    } else if (input.arr && !input.method) {
+    } else if (input['arr'] && !input['method']) {
       // Direct array operation (e.g., radix sort)
       return `
         const instance = new RadixSort();
-        const arr = ${JSON.stringify(input.arr)};
+        const arr = ${JSON.stringify(input['arr'])};
         return instance.radixSort(arr);
       `;
-    } else if (input.grid && input.start && input.goal) {
+    } else if (input['grid'] && input['start'] && input['goal']) {
       // A* pathfinding
       return `
         const instance = new AStar();
         return instance.aStar(
-          ${JSON.stringify(input.grid)},
-          ${JSON.stringify(input.start)},
-          ${JSON.stringify(input.goal)}
+          ${JSON.stringify(input['grid'])},
+          ${JSON.stringify(input['start'])},
+          ${JSON.stringify(input['goal'])}
         );
       `;
     }
@@ -114,7 +115,7 @@ export class CodeRunnerService {
   }
 
   private extractClassName(input: Record<string, unknown>): string {
-    const method = input.method as string;
+    const method = input['method'] as string;
     
     // Map methods to class names
     const classMap: { [key: string]: string } = {
@@ -138,16 +139,16 @@ export class CodeRunnerService {
   }
 
   private getMethodArgs(input: Record<string, unknown>): unknown[] {
-    const method = input.method as string;
+    const method = input['method'] as string;
     const args: unknown[] = [];
 
-    if (input.arr !== undefined) args.push(input.arr);
-    if (input.index !== undefined) args.push(input.index);
-    if (input.value !== undefined) args.push(input.value);
-    if (input.n !== undefined) args.push(input.n);
-    if (input.base !== undefined) args.push(input.base);
-    if (input.exp !== undefined) args.push(input.exp);
-    if (input.target !== undefined) args.push(input.target);
+    if (input['arr'] !== undefined) args.push(input['arr']);
+    if (input['index'] !== undefined) args.push(input['index']);
+    if (input['value'] !== undefined) args.push(input['value']);
+    if (input['n'] !== undefined) args.push(input['n']);
+    if (input['base'] !== undefined) args.push(input['base']);
+    if (input['exp'] !== undefined) args.push(input['exp']);
+    if (input['target'] !== undefined) args.push(input['target']);
 
     return args;
   }
