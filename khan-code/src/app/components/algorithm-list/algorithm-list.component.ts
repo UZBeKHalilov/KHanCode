@@ -20,7 +20,6 @@ import { Algorithm, AlgorithmCategory, AlgorithmDifficulty } from '../../models/
           <input
             type="text"
             [(ngModel)]="searchTerm"
-            (input)="onSearchChange()"
             placeholder="Search algorithms..."
             class="search-input"
           />
@@ -28,7 +27,7 @@ import { Algorithm, AlgorithmCategory, AlgorithmDifficulty } from '../../models/
 
         <div class="filter-group">
           <label class="filter-label">Difficulty:</label>
-          <select [(ngModel)]="selectedDifficulty" (change)="onFilterChange()" class="filter-select">
+          <select [(ngModel)]="selectedDifficulty" class="filter-select">
             <option value="">All</option>
             <option value="Easy">Easy</option>
             <option value="Medium">Medium</option>
@@ -38,7 +37,7 @@ import { Algorithm, AlgorithmCategory, AlgorithmDifficulty } from '../../models/
 
         <div class="filter-group">
           <label class="filter-label">Category:</label>
-          <select [(ngModel)]="selectedCategory" (change)="onFilterChange()" class="filter-select">
+          <select [(ngModel)]="selectedCategory" class="filter-select">
             <option value="">All</option>
             <option value="Core Structures">Core Structures</option>
             <option value="Trees & Recursion">Trees & Recursion</option>
@@ -367,13 +366,5 @@ export class AlgorithmListComponent {
   protected getShortDescription(description: string): string {
     const firstLine = description.split('\n')[0];
     return firstLine.length > 120 ? firstLine.substring(0, 120) + '...' : firstLine;
-  }
-
-  protected onSearchChange(): void {
-    // Trigger computed signal update
-  }
-
-  protected onFilterChange(): void {
-    // Trigger computed signal update
   }
 }

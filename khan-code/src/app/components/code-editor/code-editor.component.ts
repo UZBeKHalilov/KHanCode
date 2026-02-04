@@ -20,8 +20,8 @@ import { FormsModule } from '@angular/forms';
 
       <div class="editor-wrapper">
         <textarea
-          [(ngModel)]="codeValue"
-          (ngModelChange)="onCodeChange()"
+          [ngModel]="code()"
+          (ngModelChange)="codeChange.emit($event)"
           class="code-textarea"
           spellcheck="false"
           [placeholder]="placeholder()"
@@ -122,22 +122,6 @@ export class CodeEditorComponent {
   codeChange = output<string>();
   run = output<void>();
   reset = output<void>();
-
-  protected codeValue: string = '';
-
-  ngOnInit(): void {
-    this.codeValue = this.code();
-  }
-
-  ngOnChanges(): void {
-    if (this.code() !== this.codeValue) {
-      this.codeValue = this.code();
-    }
-  }
-
-  protected onCodeChange(): void {
-    this.codeChange.emit(this.codeValue);
-  }
 
   protected onRun(): void {
     this.run.emit();
